@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Engineering Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a3a;
+  --border2: #3a3a4e;
+  --text: #e8e8f0;
+  --muted: #7070a0;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --accent3: #43e8d8;
+  --accent4: #ffb347;
+  --accent5: #7ed321;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.header-logo {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 14px; font-weight: 600;
+  color: #fff;
+}
+.header-title { font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+.header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+.progress-bar-wrap { display: flex; align-items: center; gap: 10px; }
+.progress-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.progress-track { width: 120px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .3s; width: 0%; }
+
+/* ── LAYOUT ── */
+.layout { display: flex; min-height: calc(100vh - 73px); }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 73px;
+  height: calc(100vh - 73px);
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.sidebar-section-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 0 1.25rem;
+  margin: 1.25rem 0 0.5rem;
+  text-transform: uppercase;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 1.25rem;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  transition: all .15s;
+  border-left: 2px solid transparent;
+}
+.sidebar-item:hover { color: var(--text); background: var(--surface); }
+.sidebar-item.active { color: var(--text); border-left-color: var(--accent); background: var(--surface); }
+.sidebar-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--border2);
+  transition: background .15s;
+}
+.sidebar-item.active .sidebar-dot,
+.sidebar-item:hover .sidebar-dot { background: var(--accent); }
+.sidebar-item.done .sidebar-dot { background: var(--accent5); }
+.sidebar-item.done { color: var(--accent5); }
+
+/* ── MAIN ── */
+.main { flex: 1; overflow: hidden; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 2rem; max-width: 900px; }
+.section.active { display: block; }
+
+.section-header { margin-bottom: 2rem; }
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title { font-size: 24px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+.section-desc { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 640px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.card-title { font-size: 14px; font-weight: 600; }
+.card-sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+.tag-blue { color: #79b8ff; border-color: #1f4068; background: #0d2137; }
+.tag-purple { color: #b992f7; border-color: #3d2266; background: #1e0e35; }
+.tag-teal { color: var(--accent3); border-color: #0d4040; background: #041f1f; }
+.tag-amber { color: var(--accent4); border-color: #4a3000; background: #241800; }
+.tag-red { color: var(--accent2); border-color: #4a1530; background: #230a18; }
+.tag-green { color: var(--accent5); border-color: #1e3d00; background: #0e1f00; }
+
+/* ── CODE BLOCKS ── */
+.code-wrap { position: relative; margin: 10px 0; }
+.code-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  padding: 6px 12px 0;
+  background: #0d0d14;
+  border-radius: 6px 6px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.code-dot { width: 8px; height: 8px; border-radius: 50%; }
+pre {
+  background: #0d0d14;
+  border: 1px solid var(--border);
+  border-radius: 0 0 6px 6px;
+  padding: 1rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-x: auto;
+  color: #c9d1d9;
+  margin: 0;
+}
+pre.standalone { border-radius: 6px; }
+.kw { color: #ff7b72; }
+.fn { color: #d2a8ff; }
+.st { color: #a5d6ff; }
+.cm { color: #6a737d; font-style: italic; }
+.num { color: #79c0ff; }
+.cl { color: #ffa657; }
+.dc { color: #7ee787; }
+
+/* ── COPY BUTTON ── */
+.copy-btn {
+  position: absolute; top: 6px; right: 8px;
+  font-family: var(--mono); font-size: 10px;
+  padding: 3px 8px; border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--muted);
+  cursor: pointer; transition: all .15s;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+/* ── INSIGHT CALLOUT ── */
+.insight {
+  display: flex;
+  gap: 10px;
+  background: #12121e;
+  border: 1px solid #2a2a4a;
+  border-left: 3px solid var(--accent3);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.insight-icon { font-size: 14px; flex-shrink: 0; }
+.insight-body { color: var(--muted); }
+.insight-body strong { color: var(--text); }
+
+.warning {
+  border-left-color: var(--accent2);
+  border-color: #4a1530;
+  background: #120810;
+}
+.tip {
+  border-left-color: var(--accent4);
+  border-color: #4a3000;
+  background: #120e00;
+}
+
+/* ── COMPARISON TABLE ── */
+.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+.cmp th {
+  text-align: left; font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.cmp td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cmp tr:last-child td { border-bottom: none; }
+.cmp tr:hover td { background: var(--surface2); }
+.good { color: var(--accent5); }
+.bad { color: var(--accent2); }
+.ok { color: var(--accent4); }
+
+/* ── STEPS ── */
+.steps { margin: 10px 0; }
+.step { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-body { flex: 1; }
+.step-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.step-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── METRIC CARDS ── */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
+.metric-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.metric-value { font-family: var(--mono); font-size: 20px; font-weight: 600; }
+.metric-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── TABS INSIDE SECTION ── */
+.inner-tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+.inner-tab {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  font-size: 12px; font-family: var(--mono);
+  cursor: pointer; transition: all .15s;
+}
+.inner-tab:hover { border-color: var(--border2); color: var(--text); }
+.inner-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.inner-panel { display: none; }
+.inner-panel.active { display: block; }
+
+/* ── INTERVIEW ACCORDION ── */
+.qa { margin-bottom: 6px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.qa-q {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; user-select: none;
+  transition: background .15s;
+}
+.qa-q:hover { background: var(--surface2); }
+.qa-chevron { color: var(--muted); font-size: 10px; transition: transform .2s; }
+.qa.open .qa-chevron { transform: rotate(180deg); }
+.qa-a {
+  display: none;
+  padding: 0 14px 12px;
+  font-size: 13px; color: var(--muted); line-height: 1.65;
+  border-top: 1px solid var(--border);
+}
+.qa.open .qa-a { display: block; padding-top: 10px; }
+
+/* ── ROADMAP BADGE ── */
+.roadmap-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.roadmap-item:last-child { border-bottom: none; }
+.roadmap-badge {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-top: 2px;
+}
+.badge-viz { background: #1e1230; color: #b992f7; }
+.badge-ml { background: #0d2137; color: #79b8ff; }
+.badge-ensemble { background: #241800; color: var(--accent4); }
+.badge-mlops { background: #041f1f; color: var(--accent3); }
+.badge-deploy { background: #0e1f00; color: var(--accent5); }
+.badge-interp { background: #230a18; color: var(--accent2); }
+.roadmap-content { flex: 1; }
+.roadmap-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.roadmap-desc { font-size: 12px; color: var(--muted); }
+
+/* ── BENCHMARK VIZ ── */
+.bench-row { margin: 6px 0; }
+.bench-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+.bench-name { color: var(--text); }
+.bench-val { font-family: var(--mono); color: var(--muted); }
+.bench-track { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.bench-fill { height: 100%; border-radius: 4px; transition: width .8s ease; }
+
+/* ── DONE CHECKBOX ── */
+.done-btn {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 11px;
+  padding: 5px 10px; border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all .15s; margin-top: 1.5rem;
+}
+.done-btn:hover { border-color: var(--accent5); color: var(--accent5); }
+.done-btn.marked { background: var(--accent5); color: #000; border-color: var(--accent5); }
+
+/* ── SCROLLBAR ── */
+.main::-webkit-scrollbar { width: 4px; }
+.main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .header { padding: 1rem; }
+  .section { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">ML</div>
+    <div>
+      <div class="header-title">ML Engineering Curriculum</div>
+      <div class="header-sub">Visualization → MLOps → Deployment</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <span class="progress-label">0 / 11 done</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="sidebar">
+  <div class="sidebar-section-label">Visualization</div>
+  <div class="sidebar-item active" onclick="show('viz')" id="nav-viz"><span class="sidebar-dot"></span>Matplotlib + Seaborn</div>
+
+  <div class="sidebar-section-label">Classical ML</div>
+  <div class="sidebar-item" onclick="show('mlworkflow')" id="nav-mlworkflow"><span class="sidebar-dot"></span>ML Workflow</div>
+  <div class="sidebar-item" onclick="show('regression')" id="nav-regression"><span class="sidebar-dot"></span>Regression</div>
+  <div class="sidebar-item" onclick="show('classification')" id="nav-classification"><span class="sidebar-dot"></span>Classification</div>
+  <div class="sidebar-item" onclick="show('ensemble')" id="nav-ensemble"><span class="sidebar-dot"></span>Ensemble Methods</div>
+  <div class="sidebar-item" onclick="show('unsupervised')" id="nav-unsupervised"><span class="sidebar-dot"></span>Unsupervised ML</div>
+
+  <div class="sidebar-section-label">MLOps</div>
+  <div class="sidebar-item" onclick="show('wandb')" id="nav-wandb"><span class="sidebar-dot"></span>W&amp;B MLOps</div>
+  <div class="sidebar-item" onclick="show('mlflow')" id="nav-mlflow"><span class="sidebar-dot"></span>MLflow Basics</div>
+
+  <div class="sidebar-section-label">Production</div>
+  <div class="sidebar-item" onclick="show('interp')" id="nav-interp"><span class="sidebar-dot"></span>Interpretability</div>
+  <div class="sidebar-item" onclick="show('compress')" id="nav-compress"><span class="sidebar-dot"></span>Model Compression</div>
+  <div class="sidebar-item" onclick="show('docker')" id="nav-docker"><span class="sidebar-dot"></span>Docker for ML</div>
+  <div class="sidebar-item" onclick="show('capstone')" id="nav-capstone"><span class="sidebar-dot"></span>ML Capstone 🔑</div>
+</nav>
+
+<main class="main" id="main-content">
+
+<!-- ══════════════════════════════════════════
+     VIZ
+══════════════════════════════════════════ -->
+<div class="section active" id="s-viz">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 01 — Visualization</div>
+    <div class="section-title">Matplotlib + Seaborn</div>
+    <div class="section-desc">Plots are communication tools, not decorations. Every chart should answer one specific question. Learn the grammar of graphics, then make it tell a story.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'viz','concepts')">Core concepts</button>
+    <button class="inner-tab" onclick="innerTab(this,'viz','charts')">10 chart types</button>
+    <button class="inner-tab" onclick="innerTab(this,'viz','airbnb')">Airbnb EDA</button>
+    <button class="inner-tab" onclick="innerTab(this,'viz','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="viz-concepts" class="inner-panel active">
+    <div class="card">
+      <div class="card-title">The Figure / Axes object model</div>
+      <div class="card-sub">Every matplotlib plot has a Figure (the whole canvas) and one or more Axes (individual plots). Always use the object-oriented API in production — never the pyplot state machine for anything beyond quick exploration.</div>
+      <div class="code-wrap">
+        <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;figure_axes.py</div>
+        <pre><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># ── Object-oriented API (always use this) ──</span>
+fig, axes = plt.subplots(<span class="num">2</span>, <span class="num">3</span>, figsize=(<span class="num">15</span>, <span class="num">8</span>))
+fig.suptitle(<span class="st">'EDA Dashboard'</span>, fontsize=<span class="num">16</span>, fontweight=<span class="st">'bold'</span>)
+fig.tight_layout(pad=<span class="num">2.5</span>)   <span class="cm"># auto-fix overlapping labels</span>
+
+ax = axes[<span class="num">0</span>, <span class="num">0</span>]             <span class="cm"># access individual subplot</span>
+ax.set_title(<span class="st">'My Chart'</span>)
+ax.set_xlabel(<span class="st">'x axis'</span>)
+ax.set_ylabel(<span class="st">'y axis'</span>)
+
+<span class="cm"># ── Seaborn sets global style ──</span>
+sns.set_theme(style=<span class="st">'whitegrid'</span>, palette=<span class="st">'husl'</span>, font_scale=<span class="num">0.9</span>)
+
+<span class="cm"># ── Save at print quality ──</span>
+fig.savefig(<span class="st">'report.pdf'</span>, dpi=<span class="num">300</span>, bbox_inches=<span class="st">'tight'</span>)</pre>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Styling hierarchy</div>
+      <div class="card-sub">Apply styles in this order — each level overrides the previous.</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">sns.set_theme()</div><div class="step-desc">Sets global defaults: gridlines, spine visibility, font sizes. Use <code>whitegrid</code> for presentations, <code>ticks</code> for publications.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">plt.rcParams</div><div class="step-desc">Fine-grained overrides: <code>rcParams['figure.dpi'] = 150</code>, font family, default figure size.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Per-axis calls</div><div class="step-desc"><code>ax.spines[['top','right']].set_visible(False)</code> — the single most effective style improvement for any chart.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Annotation</div><div class="step-desc"><code>ax.annotate('Key insight', xy=(...), xytext=(...), arrowprops=...)</code> — the arrow annotation is what turns a chart into a story.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viz-charts" class="inner-panel">
+    <div class="card">
+      <div class="card-title">Chart type decision guide</div>
+      <table class="cmp">
+        <tr><th>Chart</th><th>Question answered</th><th>Key params</th><th>Pitfall</th></tr>
+        <tr><td><span class="tag tag-purple">histogram</span></td><td>How is this distributed?</td><td><code>bins, kde=True</code></td><td>Bin width changes the story</td></tr>
+        <tr><td><span class="tag tag-blue">scatter</span></td><td>Relationship between 2 vars?</td><td><code>hue, alpha, size</code></td><td>Overplotting at N>10k</td></tr>
+        <tr><td><span class="tag tag-teal">line</span></td><td>Trend over time?</td><td><code>ci=95</code> for bands</td><td>Don't connect non-ordered x</td></tr>
+        <tr><td><span class="tag tag-amber">bar</span></td><td>Compare categories</td><td><code>order=</code> sorted</td><td>Always start y-axis at 0</td></tr>
+        <tr><td><span class="tag tag-red">heatmap</span></td><td>Pattern in a matrix</td><td><code>annot, fmt, cmap</code></td><td>Diverging colormap for correlation</td></tr>
+        <tr><td><span class="tag tag-purple">pairplot</span></td><td>All pairwise relationships</td><td><code>hue, diag_kind</code></td><td>Unusable beyond ~10 features</td></tr>
+        <tr><td><span class="tag tag-green">boxplot</span></td><td>Distribution + outliers</td><td><code>showfliers</code></td><td>Hides bimodality — use violin</td></tr>
+        <tr><td><span class="tag tag-blue">violinplot</span></td><td>Full distribution shape</td><td><code>split, inner</code></td><td>Misleads on small N</td></tr>
+        <tr><td><span class="tag tag-amber">regplot</span></td><td>Trend + confidence band</td><td><code>order</code> for poly</td><td>R² not shown by default</td></tr>
+        <tr><td><span class="tag tag-teal">catplot</span></td><td>Faceted categoricals</td><td><code>col, row, kind</code></td><td>FacetGrid for custom layouts</td></tr>
+      </table>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;heatmap_correlation.py</div>
+      <pre><span class="cm"># ── Correlation heatmap — the most important EDA chart ──</span>
+corr = df.select_dtypes(<span class="st">'number'</span>).corr()
+
+mask = np.triu(np.ones_like(corr, dtype=<span class="fn">bool</span>))  <span class="cm"># upper triangle</span>
+
+fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">8</span>))
+sns.heatmap(corr, mask=mask, ax=ax,
+    annot=<span class="num">True</span>, fmt=<span class="st">'.2f'</span>, linewidths=<span class="num">0.5</span>,
+    cmap=<span class="st">'RdYlGn'</span>,          <span class="cm"># diverging: red=neg, green=pos</span>
+    center=<span class="num">0</span>,                <span class="cm"># white at r=0</span>
+    vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>,
+    square=<span class="num">True</span>,
+    cbar_kws={<span class="st">'shrink'</span>: <span class="num">0.8</span>})
+ax.set_title(<span class="st">'Feature Correlation Matrix'</span>, pad=<span class="num">14</span>)
+ax.spines[:<span class="st">]</span>.set_visible(<span class="num">False</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="viz-airbnb" class="inner-panel">
+    <div class="insight">
+      <div class="insight-icon">💡</div>
+      <div class="insight-body"><strong>Project goal:</strong> Build a 10-chart EDA PDF report on the Airbnb NYC dataset. Each chart answers exactly one business question and includes a one-sentence insight annotation.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Full 10-chart EDA code</div>
+      <div class="code-wrap">
+        <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;airbnb_eda.py</div>
+        <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> matplotlib.backends.backend_pdf <span class="kw">as</span> pdf_backend
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
+
+sns.set_theme(style=<span class="st">'whitegrid'</span>, palette=<span class="st">'husl'</span>, font_scale=<span class="num">0.95</span>)
+GREY = <span class="st">'#555'</span>
+
+<span class="kw">def</span> <span class="fn">add_insight</span>(ax, text, x=<span class="num">0.02</span>, y=<span class="num">0.97</span>):
+    <span class="st">"""Stamp a one-line insight on any chart."""</span>
+    ax.text(x, y, f<span class="st">"► {text}"</span>, transform=ax.transAxes,
+            fontsize=<span class="num">8.5</span>, va=<span class="st">'top'</span>, color=<span class="st">'#1a5276'</span>,
+            bbox=<span class="fn">dict</span>(boxstyle=<span class="st">'round,pad=0.3'</span>,
+                      facecolor=<span class="st">'#d6eaf8'</span>, alpha=<span class="num">0.8</span>))
+
+<span class="kw">def</span> <span class="fn">clean_axes</span>(ax):
+    ax.spines[[<span class="st">'top'</span>,<span class="st">'right'</span>]].set_visible(<span class="num">False</span>)
+
+df = pd.read_csv(<span class="st">'AB_NYC_2019.csv'</span>)
+df = (df
+    .dropna(subset=[<span class="st">'price'</span>,<span class="st">'neighbourhood_group'</span>])
+    .query(<span class="st">'price > 0 and price < 1000'</span>)
+    .assign(log_price=<span class="kw">lambda</span> x: np.log1p(x[<span class="st">'price'</span>]))
+)
+
+pdf = pdf_backend.PdfPages(<span class="st">'airbnb_eda_report.pdf'</span>)
+CHARTS = []  <span class="cm"># collect (fig, title) tuples</span>
+
+<span class="cm"># ── Chart 1: Price distribution (log-transformed) ──</span>
+fig, axes = plt.subplots(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">12</span>, <span class="num">4</span>))
+sns.histplot(df[<span class="st">'price'</span>], bins=<span class="num">60</span>, ax=axes[<span class="num">0</span>], kde=<span class="num">True</span>)
+axes[<span class="num">0</span>].set_title(<span class="st">'Raw price distribution'</span>)
+sns.histplot(df[<span class="st">'log_price'</span>], bins=<span class="num">60</span>, ax=axes[<span class="num">1</span>], kde=<span class="num">True</span>, color=<span class="st">'salmon'</span>)
+axes[<span class="num">1</span>].set_title(<span class="st">'Log-price distribution'</span>)
+<span class="kw">for</span> ax <span class="kw">in</span> axes: clean_axes(ax)
+add_insight(axes[<span class="num">1</span>], <span class="st">'Log-transform normalises the heavy right tail'</span>)
+CHARTS.append((fig, <span class="st">'Chart 1 — Price Distribution'</span>))
+
+<span class="cm"># ── Chart 2: Price by neighbourhood (box + strip) ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">12</span>, <span class="num">5</span>))
+order = df.groupby(<span class="st">'neighbourhood_group'</span>)[<span class="st">'price'</span>].median().sort_values().index
+sns.boxplot(data=df, x=<span class="st">'neighbourhood_group'</span>, y=<span class="st">'price'</span>,
+            order=order, ax=ax, showfliers=<span class="num">False</span>, palette=<span class="st">'Set2'</span>)
+sns.stripplot(data=df.sample(<span class="num">500</span>), x=<span class="st">'neighbourhood_group'</span>, y=<span class="st">'price'</span>,
+              order=order, ax=ax, alpha=<span class="num">0.3</span>, size=<span class="num">2</span>, color=<span class="st">'k'</span>)
+ax.set_title(<span class="st">'Price by Borough'</span>); clean_axes(ax)
+add_insight(ax, <span class="st">'Manhattan median ~$145; Bronx ~$65 — 2.2× difference'</span>)
+CHARTS.append((fig, <span class="st">'Chart 2 — Price by Borough'</span>))
+
+<span class="cm"># ── Chart 3: Room type share ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">8</span>, <span class="num">4</span>))
+rt = df[<span class="st">'room_type'</span>].value_counts()
+bars = ax.barh(rt.index, rt.values,
+               color=sns.color_palette(<span class="st">'husl'</span>, <span class="fn">len</span>(rt)))
+ax.set_title(<span class="st">'Listing count by room type'</span>); clean_axes(ax)
+<span class="kw">for</span> bar, val <span class="kw">in</span> <span class="fn">zip</span>(bars, rt.values):
+    ax.text(val + <span class="num">50</span>, bar.get_y() + bar.get_height()/<span class="num">2</span>,
+            f<span class="st">'{val:,}'</span>, va=<span class="st">'center'</span>, fontsize=<span class="num">9</span>)
+add_insight(ax, <span class="st">'Entire homes dominate (52%) despite higher price'</span>)
+CHARTS.append((fig, <span class="st">'Chart 3 — Room Type Share'</span>))
+
+<span class="cm"># ── Chart 4: Availability heatmap by borough × room type ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">4</span>))
+pivot = df.pivot_table(<span class="st">'availability_365'</span>,
+                       index=<span class="st">'neighbourhood_group'</span>,
+                       columns=<span class="st">'room_type'</span>, aggfunc=<span class="st">'mean'</span>)
+sns.heatmap(pivot, annot=<span class="num">True</span>, fmt=<span class="st">'.0f'</span>, cmap=<span class="st">'YlOrRd'</span>, ax=ax)
+ax.set_title(<span class="st">'Mean annual availability (days)'</span>)
+add_insight(ax, <span class="st">'Shared rooms have highest availability — lowest demand'</span>)
+CHARTS.append((fig, <span class="st">'Chart 4 — Availability Heatmap'</span>))
+
+<span class="cm"># ── Chart 5: Price vs reviews scatter ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">9</span>, <span class="num">5</span>))
+sample = df.sample(<span class="num">2000</span>, random_state=<span class="num">42</span>)
+sc = ax.scatter(sample[<span class="st">'number_of_reviews'</span>], sample[<span class="st">'log_price'</span>],
+                c=sample[<span class="st">'price'</span>], cmap=<span class="st">'viridis'</span>,
+                alpha=<span class="num">0.4</span>, s=<span class="num">15</span>)
+plt.colorbar(sc, ax=ax, label=<span class="st">'Price ($)'</span>)
+ax.set_xlabel(<span class="st">'Number of reviews'</span>); ax.set_ylabel(<span class="st">'log(price)'</span>)
+ax.set_title(<span class="st">'Price vs Review Count'</span>); clean_axes(ax)
+add_insight(ax, <span class="st">'High-review listings cluster at moderate prices ($50–150)'</span>)
+CHARTS.append((fig, <span class="st">'Chart 5 — Price vs Reviews'</span>))
+
+<span class="cm"># ── Chart 6: Top 10 neighbourhoods by median price ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">5</span>))
+top10 = (df.groupby(<span class="st">'neighbourhood'</span>)[<span class="st">'price'</span>]
+           .agg([<span class="st">'median'</span>, <span class="st">'count'</span>])
+           .query(<span class="st">'count > 30'</span>)
+           .nlargest(<span class="num">10</span>, <span class="st">'median'</span>))
+bars = ax.barh(top10.index, top10[<span class="st">'median'</span>],
+               color=plt.cm.plasma(np.linspace(<span class="num">0.3</span>, <span class="num">0.9</span>, <span class="num">10</span>)))
+ax.set_title(<span class="st">'Top 10 neighbourhoods by median price (n>30)'</span>)
+clean_axes(ax)
+add_insight(ax, <span class="st">'Fort Wadsworth outlier: median $800 with few listings'</span>)
+CHARTS.append((fig, <span class="st">'Chart 6 — Top Neighbourhoods'</span>))
+
+<span class="cm"># ── Chart 7: Monthly pricing pattern (minimum nights proxy) ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">4</span>))
+df[<span class="st">'min_nights_bin'</span>] = pd.cut(df[<span class="st">'minimum_nights'</span>],
+    bins=[<span class="num">0</span>,<span class="num">1</span>,<span class="num">3</span>,<span class="num">7</span>,<span class="num">30</span>,<span class="num">365</span>], labels=[<span class="st">'1'</span>,<span class="st">'2-3'</span>,<span class="st">'4-7'</span>,<span class="st">'8-30'</span>,<span class="st">'30+'</span>])
+sns.violinplot(data=df, x=<span class="st">'min_nights_bin'</span>, y=<span class="st">'log_price'</span>,
+               palette=<span class="st">'muted'</span>, ax=ax, inner=<span class="st">'quartile'</span>)
+ax.set_title(<span class="st">'Price distribution by minimum stay requirement'</span>)
+clean_axes(ax)
+add_insight(ax, <span class="st">'Long-stay (30+) listings have wider price variance'</span>)
+CHARTS.append((fig, <span class="st">'Chart 7 — Price vs Min Nights'</span>))
+
+<span class="cm"># ── Chart 8: Host listing count distribution ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">9</span>, <span class="num">4</span>))
+host_counts = df[<span class="st">'calculated_host_listings_count'</span>].clip(<span class="num">0</span>, <span class="num">50</span>)
+sns.histplot(host_counts, bins=<span class="num">50</span>, ax=ax, kde=<span class="num">False</span>)
+ax.axvline(<span class="num">1</span>, color=<span class="st">'red'</span>, ls=<span class="st">'--'</span>, label=<span class="st">'Single-listing hosts'</span>)
+ax.legend(); ax.set_title(<span class="st">'Host listing count (clipped at 50)'</span>)
+clean_axes(ax)
+add_insight(ax, <span class="st">'73% of hosts own just 1 listing — mostly individual hosts'</span>)
+CHARTS.append((fig, <span class="st">'Chart 8 — Host Professionalism'</span>))
+
+<span class="cm"># ── Chart 9: Correlation heatmap ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">9</span>, <span class="num">7</span>))
+num_cols = [<span class="st">'price'</span>,<span class="st">'minimum_nights'</span>,<span class="st">'number_of_reviews'</span>,
+            <span class="st">'reviews_per_month'</span>,<span class="st">'calculated_host_listings_count'</span>,<span class="st">'availability_365'</span>]
+corr = df[num_cols].corr()
+mask = np.triu(np.ones_like(corr, dtype=<span class="fn">bool</span>))
+sns.heatmap(corr, mask=mask, ax=ax, annot=<span class="num">True</span>, fmt=<span class="st">'.2f'</span>,
+            cmap=<span class="st">'coolwarm'</span>, center=<span class="num">0</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>, square=<span class="num">True</span>)
+ax.set_title(<span class="st">'Numeric feature correlations'</span>)
+add_insight(ax, <span class="st">'Reviews/month & total reviews strongly correlated (r=0.58)'</span>)
+CHARTS.append((fig, <span class="st">'Chart 9 — Correlations'</span>))
+
+<span class="cm"># ── Chart 10: Borough × room type faceted price ──</span>
+g = sns.FacetGrid(df, col=<span class="st">'neighbourhood_group'</span>, height=<span class="num">3.5</span>,
+                  col_wrap=<span class="num">3</span>, sharey=<span class="num">False</span>)
+g.map(sns.kdeplot, <span class="st">'log_price'</span>, fill=<span class="num">True</span>, alpha=<span class="num">0.5</span>)
+g.set_axis_labels(<span class="st">'log(price)'</span>, <span class="st">'density'</span>)
+g.set_titles(col_template=<span class="st">'{col_name}'</span>)
+g.figure.suptitle(<span class="st">'Price distribution by borough'</span>, y=<span class="num">1.02</span>)
+add_insight(g.axes[<span class="num">0</span>], <span class="st">'Manhattan distribution shifted right — premium market'</span>)
+CHARTS.append((g.figure, <span class="st">'Chart 10 — Borough Price Distributions'</span>))
+
+<span class="cm"># ── Export all to PDF ──</span>
+<span class="kw">for</span> fig, title <span class="kw">in</span> CHARTS:
+    fig.text(<span class="num">0.01</span>, <span class="num">0.01</span>, title, fontsize=<span class="num">7</span>, color=<span class="st">'#999'</span>)
+    pdf.savefig(fig, bbox_inches=<span class="st">'tight'</span>)
+    plt.close(fig)
+
+pdf.close()
+<span class="fn">print</span>(<span class="st">'Saved: airbnb_eda_report.pdf'</span>)</pre>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viz-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would you use violinplot over boxplot? <span class="qa-chevron">▼</span></div><div class="qa-a">Boxplots hide distribution shape — a bimodal distribution looks identical to a normal one if they share the same quartiles. Use violin when you suspect non-normal shapes or want to show the full density. The downside: violins mislead on small samples (N < 30) because KDE over-smooths.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">How do you handle overplotting in scatter plots with 100k points? <span class="qa-chevron">▼</span></div><div class="qa-a">Three strategies: (1) <code>alpha=0.05</code> — transparency reveals density through layering. (2) <code>plt.hexbin(x, y, gridsize=50)</code> — bins points into hexagonal cells, color = count. (3) Use <code>datashader</code> for 10M+ points — renders to fixed-size grid without loading all points into memory. For presentations, hexbin is usually the cleanest answer.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">What does bbox_inches='tight' do and why do you always need it? <span class="qa-chevron">▼</span></div><div class="qa-a">It forces matplotlib to compute the actual bounding box of all plot elements (including axis labels, colorbars, titles) before saving, rather than using the figure's declared size. Without it, axis labels and suptitle text frequently get clipped in the saved file even though they appear on screen. Always use it for file export.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Seaborn vs matplotlib — when to use which? <span class="qa-chevron">▼</span></div><div class="qa-a">Seaborn for: statistical plots (violin, pairplot, lmplot, heatmap), groupby-level plots, anything with a <code>hue</code> dimension. Its API is DataFrame-native. Matplotlib for: fine-grained control, multi-panel layouts with unusual structure, custom annotations, animations, embedding charts in other frameworks. In practice: use seaborn to generate the chart, then reach into <code>ax</code> to customise with matplotlib.</div></div>
+  </div>
+
+  <button class="done-btn" id="done-viz" onclick="markDone('viz')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ML WORKFLOW
+══════════════════════════════════════════ -->
+<div class="section" id="s-mlworkflow">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 02 — Classical ML</div>
+    <div class="section-title">ML Workflow & sklearn Pipeline</div>
+    <div class="section-desc">The pipeline pattern eliminates data leakage and makes your entire preprocessing + modelling stack a single reusable object. This is the #1 production pattern.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'mlwf','concepts')">Core concepts</button>
+    <button class="inner-tab" onclick="innerTab(this,'mlwf','leakage')">Data leakage</button>
+    <button class="inner-tab" onclick="innerTab(this,'mlwf','pipeline')">Pipeline code</button>
+    <button class="inner-tab" onclick="innerTab(this,'mlwf','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="mlwf-concepts" class="inner-panel active">
+    <div class="card">
+      <div class="card-title">Train/test/validation split strategy</div>
+      <table class="cmp">
+        <tr><th>Split</th><th>Purpose</th><th>Size</th><th>When</th></tr>
+        <tr><td>Train</td><td>Fit model weights/params</td><td>60–80%</td><td>Always</td></tr>
+        <tr><td>Validation</td><td>Tune hyperparameters</td><td>10–20%</td><td>Large datasets</td></tr>
+        <tr><td>Test</td><td>Final unbiased evaluation</td><td>10–20%</td><td>Touch ONCE</td></tr>
+        <tr><td>k-Fold CV</td><td>Replaces val when data is small</td><td>All data</td><td>N &lt; 10k</td></tr>
+      </table>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;splits.py</div>
+      <pre><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split, StratifiedKFold, cross_val_score
+
+<span class="cm"># ── Stratified split (preserves class ratio) ──</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>,
+    stratify=y     <span class="cm"># critical for imbalanced classes!</span>
+)
+
+<span class="cm"># ── 5-fold stratified CV ──</span>
+cv = StratifiedKFold(n_splits=<span class="num">5</span>, shuffle=<span class="num">True</span>, random_state=<span class="num">42</span>)
+scores = cross_val_score(model, X, y, cv=cv, scoring=<span class="st">'roc_auc'</span>)
+<span class="fn">print</span>(f<span class="st">'AUC: {scores.mean():.4f} ± {scores.std():.4f}'</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="mlwf-leakage" class="inner-panel">
+    <div class="warning insight"><div class="insight-icon">⚠️</div><div class="insight-body"><strong>Data leakage is the #1 silent killer of ML models.</strong> Your CV score looks great. You deploy. Real-world performance is 30% worse. Leakage is why.</div></div>
+    <div class="card">
+      <div class="card-title">The 4 forms of leakage</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Target leakage</div><div class="step-desc">A feature is computed using the target. Example: including "claim_amount" when predicting "will_claim". Solution: audit feature creation timestamps — features must only use data available at prediction time.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Preprocessing on full data</div><div class="step-desc">Fitting a StandardScaler on train+test combined. The scaler has seen test distribution and inflates CV scores. Solution: always fit preprocessors inside the Pipeline.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Time-series split violation</div><div class="step-desc">Using future data to predict past events. Cross-validation must respect time order. Use <code>TimeSeriesSplit</code>, never <code>KFold</code>, on temporal data.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Group leakage</div><div class="step-desc">Same user/patient appears in train and test. The model memorises IDs. Use <code>GroupKFold(groups=patient_id)</code>.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mlwf-pipeline" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;titanic_pipeline.py</div>
+      <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.compose <span class="kw">import</span> ColumnTransformer
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler, OneHotEncoder
+<span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> StratifiedKFold, cross_val_score
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> classification_report
+
+<span class="cm"># ── Feature config ──</span>
+NUM_FEATURES = [<span class="st">'Age'</span>, <span class="st">'Fare'</span>, <span class="st">'SibSp'</span>, <span class="st">'Parch'</span>]
+CAT_FEATURES = [<span class="st">'Sex'</span>, <span class="st">'Pclass'</span>, <span class="st">'Embarked'</span>]
+
+<span class="cm"># ── Numeric pipeline ──</span>
+num_pipe = Pipeline([
+    (<span class="st">'impute'</span>, SimpleImputer(strategy=<span class="st">'median'</span>)),
+    (<span class="st">'scale'</span>,  StandardScaler()),
+])
+
+<span class="cm"># ── Categorical pipeline ──</span>
+cat_pipe = Pipeline([
+    (<span class="st">'impute'</span>, SimpleImputer(strategy=<span class="st">'most_frequent'</span>)),
+    (<span class="st">'encode'</span>, OneHotEncoder(handle_unknown=<span class="st">'ignore'</span>, sparse_output=<span class="num">False</span>)),
+])
+
+<span class="cm"># ── Combine with ColumnTransformer ──</span>
+preprocessor = ColumnTransformer([
+    (<span class="st">'num'</span>, num_pipe, NUM_FEATURES),
+    (<span class="st">'cat'</span>, cat_pipe, CAT_FEATURES),
+], remainder=<span class="st">'drop'</span>)
+
+<span class="cm"># ── Full pipeline ──</span>
+pipeline = Pipeline([
+    (<span class="st">'prep'</span>,  preprocessor),
+    (<span class="st">'model'</span>, LogisticRegression(C=<span class="num">1.0</span>, max_iter=<span class="num">1000</span>, random_state=<span class="num">42</span>)),
+])
+
+<span class="cm"># ── 5-fold stratified CV ──</span>
+cv = StratifiedKFold(n_splits=<span class="num">5</span>, shuffle=<span class="num">True</span>, random_state=<span class="num">42</span>)
+cv_scores = cross_val_score(pipeline, X, y, cv=cv, scoring=<span class="st">'roc_auc'</span>)
+<span class="fn">print</span>(f<span class="st">'CV ROC-AUC: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}'</span>)
+
+<span class="cm"># ── Final fit + evaluate ──</span>
+pipeline.fit(X_train, y_train)
+y_pred = pipeline.predict(X_test)
+<span class="fn">print</span>(classification_report(y_test, y_pred))
+
+<span class="cm"># ── Access internals ──</span>
+lr = pipeline.named_steps[<span class="st">'model'</span>]
+feature_names = (NUM_FEATURES +
+    pipeline[<span class="st">'prep'</span>].named_transformers_[<span class="st">'cat'</span>][<span class="st">'encode'</span>].get_feature_names_out(CAT_FEATURES).tolist()
+)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="mlwf-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Why is stratified k-fold better than regular k-fold for classification? <span class="qa-chevron">▼</span></div><div class="qa-a">In regular k-fold, a fold might accidentally contain only one class if the dataset is imbalanced. Stratified k-fold ensures each fold has the same class ratio as the full dataset. This reduces variance in CV scores and gives a more reliable estimate of generalisation performance.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">What happens if you scale features before the train/test split? <span class="qa-chevron">▼</span></div><div class="qa-a">Data leakage. The scaler computes mean/std from all data including the test set. The model implicitly knows the test distribution during training. CV scores will be optimistically inflated. Always fit preprocessors inside a Pipeline so they're fit only on the training folds.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would you use Pipeline vs manual preprocessing? <span class="qa-chevron">▼</span></div><div class="qa-a">Always Pipeline in production. Benefits: (1) prevents leakage — all transformers fitted inside CV folds. (2) single <code>.predict()</code> call in production. (3) serialises as one artifact. (4) works with GridSearchCV — you can tune preprocessor params too (e.g. <code>prep__num__impute__strategy='mean'</code>). Manual preprocessing is only acceptable for one-off EDA.</div></div>
+  </div>
+
+  <button class="done-btn" id="done-mlworkflow" onclick="markDone('mlworkflow')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     REGRESSION
+══════════════════════════════════════════ -->
+<div class="section" id="s-regression">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 03 — Classical ML</div>
+    <div class="section-title">Regression Models</div>
+    <div class="section-desc">Linear → Ridge → Lasso → ElasticNet is a progression from no regularisation to combined regularisation. The key interview question: why does Lasso produce sparse weights?</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'reg','models')">4 models</button>
+    <button class="inner-tab" onclick="innerTab(this,'reg','metrics')">Metrics</button>
+    <button class="inner-tab" onclick="innerTab(this,'reg','code')">Benchmark code</button>
+    <button class="inner-tab" onclick="innerTab(this,'reg','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="reg-models" class="inner-panel active">
+    <table class="cmp">
+      <tr><th>Model</th><th>Loss</th><th>Regularisation</th><th>Produces sparse weights?</th><th>Use when</th></tr>
+      <tr><td>Linear</td><td>MSE</td><td>None</td><td class="bad">No</td><td>Baseline, interpretable</td></tr>
+      <tr><td>Ridge (L2)</td><td>MSE + λΣw²</td><td>Shrinks all</td><td class="bad">No</td><td>Multicollinear features</td></tr>
+      <tr><td>Lasso (L1)</td><td>MSE + λΣ|w|</td><td>Shrinks + zeros</td><td class="good">Yes</td><td>Feature selection needed</td></tr>
+      <tr><td>ElasticNet</td><td>MSE + L1 + L2</td><td>Both</td><td class="ok">Partial</td><td>Many correlated features</td></tr>
+    </table>
+    <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>Why does Lasso produce zeros?</strong> L1 penalty creates a diamond-shaped constraint region. Loss contours touch the diamond at its corners (where weights = 0 exactly) more often than they touch the L2 sphere. Geometrically, L1 has corners; L2 is smooth.</div></div>
+    <div class="card">
+      <div class="card-title">Bias-variance tradeoff</div>
+      <div class="card-sub">As model complexity increases: bias decreases (fits training data better) but variance increases (more sensitive to training noise). Regularisation adds bias intentionally to reduce variance and improve generalisation.</div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="metric-value" style="color:var(--accent2)">High bias</div><div class="metric-label">Underfitting — model too simple</div></div>
+        <div class="metric-card"><div class="metric-value" style="color:var(--accent4)">Balanced</div><div class="metric-label">Good generalisation</div></div>
+        <div class="metric-card"><div class="metric-value" style="color:var(--accent)">High variance</div><div class="metric-label">Overfitting — model too complex</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reg-metrics" class="inner-panel">
+    <table class="cmp">
+      <tr><th>Metric</th><th>Formula</th><th>Range</th><th>Sensitive to outliers?</th><th>Interpretable units?</th></tr>
+      <tr><td>MSE</td><td>mean((y-ŷ)²)</td><td>[0, ∞)</td><td class="bad">Very</td><td class="bad">No (squared)</td></tr>
+      <tr><td>RMSE</td><td>√MSE</td><td>[0, ∞)</td><td class="bad">Yes</td><td class="good">Yes</td></tr>
+      <tr><td>MAE</td><td>mean(|y-ŷ|)</td><td>[0, ∞)</td><td class="good">Robust</td><td class="good">Yes</td></tr>
+      <tr><td>R²</td><td>1 - SS_res/SS_tot</td><td>(-∞, 1]</td><td class="ok">Moderate</td><td class="ok">Relative</td></tr>
+      <tr><td>MAPE</td><td>mean(|y-ŷ|/y)</td><td>[0, ∞)</td><td class="ok">Moderate</td><td class="good">% units</td></tr>
+    </table>
+    <div class="tip insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>Interview rule:</strong> "Use MAE when outliers are expected and should not dominate the loss. Use RMSE when outliers are genuinely important to predict correctly (e.g. fraud amounts)."</div></div>
+  </div>
+
+  <div id="reg-code" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;regression_benchmark.py</div>
+      <pre><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> fetch_california_housing
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression, Ridge, Lasso, ElasticNet
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_validate, learning_curve
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+X, y = fetch_california_housing(return_X_y=<span class="num">True</span>)
+
+MODELS = {
+    <span class="st">'Linear'</span>:    LinearRegression(),
+    <span class="st">'Ridge'</span>:     Ridge(alpha=<span class="num">1.0</span>),
+    <span class="st">'Lasso'</span>:     Lasso(alpha=<span class="num">0.01</span>),
+    <span class="st">'ElasticNet'</span>: ElasticNet(alpha=<span class="num">0.01</span>, l1_ratio=<span class="num">0.5</span>),
+}
+
+results = {}
+<span class="kw">for</span> name, model <span class="kw">in</span> MODELS.items():
+    pipe = Pipeline([(<span class="st">'scale'</span>, StandardScaler()), (<span class="st">'model'</span>, model)])
+    cv_res = cross_validate(pipe, X, y, cv=<span class="num">5</span>,
+        scoring=[<span class="st">'neg_root_mean_squared_error'</span>, <span class="st">'r2'</span>])
+    results[name] = {
+        <span class="st">'RMSE'</span>: -cv_res[<span class="st">'test_neg_root_mean_squared_error'</span>].mean(),
+        <span class="st">'R2'</span>:   cv_res[<span class="st">'test_r2'</span>].mean(),
+    }
+    <span class="fn">print</span>(f<span class="st">'{name:12s} RMSE={results[name]["RMSE"]:.4f}  R²={results[name]["R2"]:.4f}'</span>)
+
+<span class="cm"># ── Learning curves ──</span>
+fig, axes = plt.subplots(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">12</span>, <span class="num">8</span>))
+<span class="kw">for</span> ax, (name, model) <span class="kw">in</span> <span class="fn">zip</span>(axes.flat, MODELS.items()):
+    pipe = Pipeline([(<span class="st">'scale'</span>, StandardScaler()), (<span class="st">'model'</span>, model)])
+    train_sizes, train_sc, val_sc = learning_curve(
+        pipe, X, y, cv=<span class="num">5</span>, scoring=<span class="st">'r2'</span>,
+        train_sizes=np.linspace(<span class="num">0.1</span>, <span class="num">1.0</span>, <span class="num">10</span>), n_jobs=-<span class="num">1</span>)
+    ax.plot(train_sizes, train_sc.mean(axis=<span class="num">1</span>), label=<span class="st">'Train'</span>)
+    ax.plot(train_sizes, val_sc.mean(axis=<span class="num">1</span>), label=<span class="st">'Val'</span>, ls=<span class="st">'--'</span>)
+    ax.fill_between(train_sizes,
+        val_sc.mean(axis=<span class="num">1</span>) - val_sc.std(axis=<span class="num">1</span>),
+        val_sc.mean(axis=<span class="num">1</span>) + val_sc.std(axis=<span class="num">1</span>), alpha=<span class="num">0.2</span>)
+    ax.set_title(f<span class="st">'{name} learning curve'</span>)
+    ax.legend(); ax.set_xlabel(<span class="st">'Training size'</span>); ax.set_ylabel(<span class="st">'R²'</span>)
+    ax.spines[[<span class="st">'top'</span>,<span class="st">'right'</span>]].set_visible(<span class="num">False</span>)
+plt.tight_layout(); plt.savefig(<span class="st">'learning_curves.pdf'</span>, bbox_inches=<span class="st">'tight'</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="reg-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Why does Lasso perform feature selection but Ridge doesn't? <span class="qa-chevron">▼</span></div><div class="qa-a">The L1 penalty creates a non-differentiable point at w=0. When the gradient of the loss pushes toward this kink, the weight stays exactly at zero. L2's smooth sphere has no such kink — weights get very small but never exactly zero. Geometrically: the L1 constraint region (diamond/hypercube) has corners aligned with coordinate axes where some weights are zero; the L2 sphere has no corners.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">A model has high train R²=0.95 and val R²=0.62. What's happening? <span class="qa-chevron">▼</span></div><div class="qa-a">Classic high-variance / overfitting. The model memorised training noise. Solutions in order: (1) Add regularisation (Ridge/Lasso). (2) Reduce model complexity. (3) Add more training data (check learning curve — if val score is still rising, more data helps). (4) Apply dropout if neural net. (5) Check for data leakage first — sometimes this gap is caused by leakage, not genuine overfitting.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would R² be negative? <span class="qa-chevron">▼</span></div><div class="qa-a">R² = 1 - SS_res/SS_tot. If SS_res > SS_tot, R² < 0. This means the model performs worse than just predicting the mean. Happens when: (1) model is applied to completely out-of-distribution data; (2) wrong features; (3) evaluating on a different split than trained on. Negative R² is a red flag, not a sign the formula is broken.</div></div>
+  </div>
+
+  <button class="done-btn" id="done-regression" onclick="markDone('regression')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CLASSIFICATION
+══════════════════════════════════════════ -->
+<div class="section" id="s-classification">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 04 — Classical ML</div>
+    <div class="section-title">Classification & Imbalanced Data</div>
+    <div class="section-desc">Accuracy is useless on imbalanced datasets. A model predicting "no fraud" 99.9% of the time gets 99.9% accuracy on 0.1% fraud rate data — but catches zero fraud cases.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'clf','metrics')">Metrics deep-dive</button>
+    <button class="inner-tab" onclick="innerTab(this,'clf','smote')">SMOTE & imbalance</button>
+    <button class="inner-tab" onclick="innerTab(this,'clf','code')">Benchmark code</button>
+    <button class="inner-tab" onclick="innerTab(this,'clf','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="clf-metrics" class="inner-panel active">
+    <div class="card">
+      <div class="card-title">Confusion matrix anatomy</div>
+      <div class="card-sub">Every classification metric derives from these four cells.</div>
+      <table class="cmp">
+        <tr><th></th><th>Predicted Positive</th><th>Predicted Negative</th></tr>
+        <tr><td><strong>Actual Positive</strong></td><td class="good">TP — True Positive</td><td class="bad">FN — False Negative (Miss)</td></tr>
+        <tr><td><strong>Actual Negative</strong></td><td class="bad">FP — False Positive (False alarm)</td><td class="good">TN — True Negative</td></tr>
+      </table>
+      <table class="cmp" style="margin-top:10px">
+        <tr><th>Metric</th><th>Formula</th><th>High value means</th><th>Use when</th></tr>
+        <tr><td>Precision</td><td>TP/(TP+FP)</td><td>Few false alarms</td><td>FP is costly (spam filter)</td></tr>
+        <tr><td>Recall</td><td>TP/(TP+FN)</td><td>Few misses</td><td>FN is costly (cancer screen)</td></tr>
+        <tr><td>F1</td><td>2·P·R/(P+R)</td><td>Balanced P and R</td><td>Imbalanced classes</td></tr>
+        <tr><td>ROC-AUC</td><td>Area under TPR/FPR curve</td><td>Good rank ordering</td><td>Threshold-independent eval</td></tr>
+        <tr><td>PR-AUC</td><td>Area under Precision/Recall</td><td>Good on positives</td><td>Very imbalanced (1:100+)</td></tr>
+      </table>
+    </div>
+    <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>PR-AUC vs ROC-AUC on imbalanced data:</strong> ROC-AUC can be misleadingly high when negatives dominate because FPR uses TN in denominator. PR-AUC only considers positives and gives a clearer picture of model quality on the minority class.</div></div>
+  </div>
+
+  <div id="clf-smote" class="inner-panel">
+    <div class="card">
+      <div class="card-title">Handling class imbalance — 4 strategies</div>
+      <table class="cmp">
+        <tr><th>Strategy</th><th>Mechanism</th><th>Pros</th><th>Cons</th></tr>
+        <tr><td>class_weight='balanced'</td><td>Up-weight minority in loss</td><td>Zero extra data, sklearn native</td><td>Doesn't help decision boundaries</td></tr>
+        <tr><td>Random oversample</td><td>Duplicate minority rows</td><td>Simple</td><td>Overfits to duplicated points</td></tr>
+        <tr><td>SMOTE</td><td>Synthetic minority interpolation</td><td>More diverse synthetic data</td><td>Can create noise in feature space</td></tr>
+        <tr><td>Random undersample</td><td>Drop majority rows</td><td>Fast training</td><td>Loses real data</td></tr>
+      </table>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;smote_pipeline.py</div>
+      <pre><span class="kw">from</span> imblearn.pipeline <span class="kw">import</span> Pipeline  <span class="cm"># use imblearn, not sklearn!</span>
+<span class="kw">from</span> imblearn.over_sampling <span class="kw">import</span> SMOTE
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> classification_report, roc_auc_score
+
+<span class="cm"># SMOTE must be applied ONLY to training data</span>
+<span class="cm"># imblearn Pipeline handles this correctly inside CV</span>
+pipe = Pipeline([
+    (<span class="st">'scale'</span>, StandardScaler()),
+    (<span class="st">'smote'</span>, SMOTE(random_state=<span class="num">42</span>, k_neighbors=<span class="num">5</span>)),
+    (<span class="st">'model'</span>, LogisticRegression(class_weight=<span class="st">'balanced'</span>))
+])
+
+pipe.fit(X_train, y_train)
+y_pred  = pipe.predict(X_test)
+y_proba = pipe.predict_proba(X_test)[:, <span class="num">1</span>]
+
+<span class="fn">print</span>(classification_report(y_test, y_pred,
+      target_names=[<span class="st">'legit'</span>, <span class="st">'fraud'</span>]))
+<span class="fn">print</span>(f<span class="st">'ROC-AUC: {roc_auc_score(y_test, y_proba):.4f}'</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+    <div class="warning insight"><div class="insight-icon">⚠️</div><div class="insight-body"><strong>SMOTE leakage trap:</strong> Apply SMOTE inside <code>imblearn.Pipeline</code>. Applying it before train/test split creates synthetic test duplicates, giving inflated metrics.</div></div>
+  </div>
+
+  <div id="clf-code" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;classification_benchmark.py</div>
+      <pre><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> (
+    roc_auc_score, average_precision_score,
+    classification_report, ConfusionMatrixDisplay
+)
+
+MODELS = {
+    <span class="st">'LogReg'</span>:   LogisticRegression(class_weight=<span class="st">'balanced'</span>),
+    <span class="st">'SVM'</span>:      SVC(kernel=<span class="st">'rbf'</span>, probability=<span class="num">True</span>, class_weight=<span class="st">'balanced'</span>),
+    <span class="st">'KNN'</span>:      KNeighborsClassifier(n_neighbors=<span class="num">7</span>),
+    <span class="st">'DecTree'</span>:  DecisionTreeClassifier(max_depth=<span class="num">6</span>, class_weight=<span class="st">'balanced'</span>),
+}
+
+fig, axes = plt.subplots(<span class="num">2</span>, <span class="num">4</span>, figsize=(<span class="num">16</span>, <span class="num">7</span>))
+<span class="kw">for</span> idx, (name, model) <span class="kw">in</span> <span class="fn">enumerate</span>(MODELS.items()):
+    pipe = Pipeline([
+        (<span class="st">'scale'</span>, StandardScaler()),
+        (<span class="st">'smote'</span>, SMOTE(random_state=<span class="num">42</span>)),
+        (<span class="st">'model'</span>, model)
+    ])
+    pipe.fit(X_train, y_train)
+    y_pred  = pipe.predict(X_test)
+    y_proba = pipe.predict_proba(X_test)[:, <span class="num">1</span>]
+
+    roc = roc_auc_score(y_test, y_proba)
+    prc = average_precision_score(y_test, y_proba)
+    <span class="fn">print</span>(f<span class="st">'{name:10s} ROC-AUC={roc:.4f}  PR-AUC={prc:.4f}'</span>)
+
+    <span class="cm"># Confusion matrix</span>
+    ConfusionMatrixDisplay.from_predictions(
+        y_test, y_pred, ax=axes[<span class="num">0</span>, idx], colorbar=<span class="num">False</span>)
+    axes[<span class="num">0</span>, idx].set_title(f<span class="st">'{name}\nROC={roc:.3f}'</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="clf-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Your fraud model has 99% accuracy. Is it good? <span class="qa-chevron">▼</span></div><div class="qa-a">Almost certainly not. If 1% of transactions are fraud, a model that always predicts "not fraud" gets 99% accuracy while catching zero fraud. Always report precision, recall, F1, and ROC-AUC on imbalanced data. Accuracy is only meaningful when classes are balanced.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would you choose F1 over ROC-AUC? <span class="qa-chevron">▼</span></div><div class="qa-a">F1 is threshold-dependent (it evaluates at the default 0.5 threshold). ROC-AUC is threshold-independent and measures rank ordering ability across all thresholds. Use ROC-AUC for model comparison. Use F1 when you need to communicate performance at a specific operating point. On very imbalanced data (1:1000), use PR-AUC — ROC-AUC stays artificially high because the huge TN count keeps FPR low.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">How does SVM handle non-linearly separable data? <span class="qa-chevron">▼</span></div><div class="qa-a">The kernel trick implicitly maps data to a higher-dimensional feature space where it may be linearly separable, without ever computing the high-dimensional coordinates explicitly. The RBF (Gaussian) kernel computes similarity as exp(-γ||x-x'||²). The slack variable C controls the tradeoff: high C = hard margin (less tolerant of misclassification), low C = soft margin (more regularisation).</div></div>
+  </div>
+
+  <button class="done-btn" id="done-classification" onclick="markDone('classification')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ENSEMBLE
+══════════════════════════════════════════ -->
+<div class="section" id="s-ensemble">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 05 — Classical ML</div>
+    <div class="section-title">Ensemble Methods + XGBoost + Optuna</div>
+    <div class="section-desc">Random Forests reduce variance via bagging. Gradient Boosting reduces bias via sequential correction. XGBoost and LightGBM are the Kaggle workhorses — knowing their differences wins competitions.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'ens','compare')">Model comparison</button>
+    <button class="inner-tab" onclick="innerTab(this,'ens','optuna')">Optuna tuning</button>
+    <button class="inner-tab" onclick="innerTab(this,'ens','importance')">Feature importance</button>
+    <button class="inner-tab" onclick="innerTab(this,'ens','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="ens-compare" class="inner-panel active">
+    <table class="cmp">
+      <tr><th>Model</th><th>Strategy</th><th>Key param</th><th>Speed</th><th>Best for</th></tr>
+      <tr><td>Random Forest</td><td>Bagging + feature random</td><td>n_estimators, max_depth</td><td class="ok">Medium</td><td>Low-tuning baseline</td></tr>
+      <tr><td>GradientBoosting</td><td>Sequential residual correction</td><td>learning_rate, n_estimators</td><td class="bad">Slow</td><td>High accuracy, small data</td></tr>
+      <tr><td>XGBoost</td><td>GB + regularisation + pruning</td><td>lambda, alpha, subsample</td><td class="good">Fast</td><td>Tabular Kaggle competitions</td></tr>
+      <tr><td>LightGBM</td><td>Leaf-wise growth + GOSS+EFB</td><td>num_leaves, min_data_in_leaf</td><td class="good">Fastest</td><td>Large datasets, high cardinality</td></tr>
+    </table>
+    <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>LightGBM vs XGBoost:</strong> LightGBM uses leaf-wise tree growth (grows the leaf with max gain) vs XGBoost's level-wise (grows all leaves at a depth uniformly). LightGBM converges faster but can overfit more on small data. XGBoost is safer. On N > 100k, LightGBM wins on speed.</div></div>
+  </div>
+
+  <div id="ens-optuna" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;optuna_xgb.py</div>
+      <pre><span class="kw">import</span> optuna
+<span class="kw">import</span> xgboost <span class="kw">as</span> xgb
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+<span class="kw">def</span> <span class="fn">objective</span>(trial):
+    params = {
+        <span class="st">'n_estimators'</span>:      trial.suggest_int(<span class="st">'n_estimators'</span>, <span class="num">100</span>, <span class="num">1000</span>),
+        <span class="st">'max_depth'</span>:         trial.suggest_int(<span class="st">'max_depth'</span>, <span class="num">3</span>, <span class="num">10</span>),
+        <span class="st">'learning_rate'</span>:     trial.suggest_float(<span class="st">'learning_rate'</span>, <span class="num">0.01</span>, <span class="num">0.3</span>, log=<span class="num">True</span>),
+        <span class="st">'subsample'</span>:         trial.suggest_float(<span class="st">'subsample'</span>, <span class="num">0.5</span>, <span class="num">1.0</span>),
+        <span class="st">'colsample_bytree'</span>:  trial.suggest_float(<span class="st">'colsample_bytree'</span>, <span class="num">0.5</span>, <span class="num">1.0</span>),
+        <span class="st">'reg_lambda'</span>:        trial.suggest_float(<span class="st">'reg_lambda'</span>, <span class="num">1e-3</span>, <span class="num">10</span>, log=<span class="num">True</span>),
+        <span class="st">'reg_alpha'</span>:         trial.suggest_float(<span class="st">'reg_alpha'</span>, <span class="num">1e-3</span>, <span class="num">10</span>, log=<span class="num">True</span>),
+        <span class="st">'min_child_weight'</span>:  trial.suggest_int(<span class="st">'min_child_weight'</span>, <span class="num">1</span>, <span class="num">10</span>),
+    }
+    model = xgb.XGBClassifier(**params, use_label_encoder=<span class="num">False</span>,
+                               eval_metric=<span class="st">'logloss'</span>, n_jobs=-<span class="num">1</span>)
+    scores = cross_val_score(model, X_train, y_train,
+                             cv=<span class="num">5</span>, scoring=<span class="st">'roc_auc'</span>)
+    <span class="kw">return</span> scores.mean()
+
+study = optuna.create_study(direction=<span class="st">'maximize'</span>,
+    sampler=optuna.samplers.TPESampler(seed=<span class="num">42</span>))  <span class="cm"># Bayesian TPE</span>
+study.optimize(objective, n_trials=<span class="num">50</span>, show_progress_bar=<span class="num">True</span>)
+
+<span class="fn">print</span>(<span class="st">'Best ROC-AUC:'</span>, study.best_value)
+<span class="fn">print</span>(<span class="st">'Best params:'</span>, study.best_params)
+
+<span class="cm"># ── Visualise importance of hyperparameters ──</span>
+optuna.visualization.plot_param_importances(study).show()
+optuna.visualization.plot_optimization_history(study).show()</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="ens-importance" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;feature_importance.py</div>
+      <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="cm"># ── 3 types of feature importance ──</span>
+
+<span class="cm"># 1. Gain (default XGB) — average loss reduction from splits on this feature</span>
+imp_gain = pd.Series(best_xgb.get_booster().get_score(importance_type=<span class="st">'gain'</span>))
+
+<span class="cm"># 2. sklearn permutation importance — model-agnostic, unbiased</span>
+<span class="kw">from</span> sklearn.inspection <span class="kw">import</span> permutation_importance
+result = permutation_importance(best_xgb, X_test, y_test,
+    n_repeats=<span class="num">20</span>, scoring=<span class="st">'roc_auc'</span>)
+perm_imp = pd.Series(result.importances_mean, index=feature_names)
+
+<span class="cm"># 3. SHAP (best — see Interpretability chapter)</span>
+<span class="kw">import</span> shap
+explainer = shap.TreeExplainer(best_xgb)
+shap_values = explainer.shap_values(X_test)
+shap.summary_plot(shap_values, X_test, feature_names=feature_names)
+
+<span class="cm"># ── Plot comparison ──</span>
+fig, axes = plt.subplots(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">14</span>, <span class="num">5</span>))
+imp_gain.nlargest(<span class="num">15</span>).plot.barh(ax=axes[<span class="num">0</span>], title=<span class="st">'XGB Gain importance'</span>)
+perm_imp.nlargest(<span class="num">15</span>).plot.barh(ax=axes[<span class="num">1</span>], title=<span class="st">'Permutation importance'</span>)
+plt.tight_layout()</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+    <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>Interview tip:</strong> "Gain importance is biased toward high-cardinality features. Permutation importance is unbiased but can be misleading with correlated features. SHAP is the gold standard."</div></div>
+  </div>
+
+  <div id="ens-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">What is the difference between bagging and boosting? <span class="qa-chevron">▼</span></div><div class="qa-a">Bagging trains N independent models on bootstrap samples and averages predictions — reduces variance. Boosting trains models sequentially, each correcting the errors of the previous — reduces bias. Random Forest is bagging; XGBoost is boosting. Bagging is parallelisable; boosting is inherently sequential (though XGBoost approximates parallelism via level-wise building).</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">How does XGBoost's regularisation differ from Random Forest? <span class="qa-chevron">▼</span></div><div class="qa-a">XGBoost has explicit L1 (reg_alpha) and L2 (reg_lambda) penalties on leaf weights in the objective function, plus min_child_weight (minimum sum of hessian per leaf). Random Forest regularises implicitly through max_features (column subsampling) and max_depth. XGBoost's explicit regularisation makes it less prone to overfitting on noisy targets compared to vanilla GradientBoosting.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Why use Bayesian optimisation (Optuna TPE) over grid search? <span class="qa-chevron">▼</span></div><div class="qa-a">Grid search evaluates all combinations exhaustively — O(N^k) trials. Random search samples randomly — better coverage of high-dimensional spaces. Bayesian optimisation (TPE in Optuna) builds a probabilistic model of objective → hyperparameter relationships and samples from promising regions, converging to good hyperparameters in fewer trials. With 50 trials, Bayesian usually outperforms 200-trial random search.</div></div>
+  </div>
+
+  <button class="done-btn" id="done-ensemble" onclick="markDone('ensemble')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     UNSUPERVISED
+══════════════════════════════════════════ -->
+<div class="section" id="s-unsupervised">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 06 — Classical ML</div>
+    <div class="section-title">Unsupervised ML & Dimensionality Reduction</div>
+    <div class="section-desc">K-Means assigns points to centroids. DBSCAN finds density-connected blobs. PCA finds axes of maximum variance. t-SNE and UMAP preserve local neighbourhood structure for visualisation.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'unsup','algos')">Algorithm guide</button>
+    <button class="inner-tab" onclick="innerTab(this,'unsup','dimred')">Dim reduction</button>
+    <button class="inner-tab" onclick="innerTab(this,'unsup','code')">Full code</button>
+    <button class="inner-tab" onclick="innerTab(this,'unsup','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="unsup-algos" class="inner-panel active">
+    <table class="cmp">
+      <tr><th>Algorithm</th><th>Requires k?</th><th>Cluster shape</th><th>Outliers</th><th>Scales to large N?</th></tr>
+      <tr><td>K-Means</td><td class="bad">Yes</td><td>Spherical only</td><td class="bad">Sensitive</td><td class="good">Yes (MiniBatch)</td></tr>
+      <tr><td>DBSCAN</td><td class="good">No</td><td>Arbitrary</td><td class="good">Robust (labels them -1)</td><td class="ok">Medium (ε-tree)</td></tr>
+      <tr><td>Hierarchical</td><td class="ok">Post-hoc</td><td>Arbitrary</td><td class="ok">Moderate</td><td class="bad">O(n²)</td></tr>
+      <tr><td>GMM</td><td class="bad">Yes</td><td>Elliptical</td><td class="ok">Soft membership</td><td class="ok">Medium</td></tr>
+    </table>
+    <div class="card">
+      <div class="card-title">Elbow method + Silhouette score — choosing k</div>
+      <div class="code-wrap">
+        <pre class="standalone"><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> silhouette_score
+
+inertias, silhouettes = [], []
+K_range = <span class="fn">range</span>(<span class="num">2</span>, <span class="num">15</span>)
+
+<span class="kw">for</span> k <span class="kw">in</span> K_range:
+    km = KMeans(n_clusters=k, n_init=<span class="num">10</span>, random_state=<span class="num">42</span>)
+    labels = km.fit_predict(X_scaled)
+    inertias.append(km.inertia_)
+    silhouettes.append(silhouette_score(X_scaled, labels, sample_size=<span class="num">5000</span>))
+
+<span class="cm"># Elbow: look for inflection in inertia curve</span>
+<span class="cm"># Silhouette: higher is better (1.0 = perfect separation)</span></pre>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="unsup-dimred" class="inner-panel">
+    <table class="cmp">
+      <tr><th>Method</th><th>Preserves</th><th>Deterministic?</th><th>Good for</th><th>Limitation</th></tr>
+      <tr><td>PCA</td><td>Global variance structure</td><td class="good">Yes</td><td>Preprocessing, noise reduction</td><td>Linear only</td></tr>
+      <tr><td>t-SNE</td><td>Local neighbourhoods</td><td class="bad">No (stochastic)</td><td>Visualisation (2D/3D)</td><td>Distances not meaningful</td></tr>
+      <tr><td>UMAP</td><td>Local + global structure</td><td class="ok">Seed-dependent</td><td>Vis + downstream ML</td><td>Hyperparameter sensitive</td></tr>
+    </table>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;dim_reduction.py</div>
+      <pre><span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+<span class="kw">from</span> sklearn.manifold <span class="kw">import</span> TSNE
+<span class="kw">import</span> umap  <span class="cm"># pip install umap-learn</span>
+
+<span class="cm"># ── Step 1: PCA to 50 dims first (speeds up t-SNE/UMAP) ──</span>
+pca = PCA(n_components=<span class="num">50</span>, random_state=<span class="num">42</span>)
+X_pca = pca.fit_transform(X_scaled)
+
+<span class="cm"># ── Step 2: UMAP to 2D ──</span>
+reducer = umap.UMAP(n_components=<span class="num">2</span>, n_neighbors=<span class="num">15</span>,
+                    min_dist=<span class="num">0.1</span>, metric=<span class="st">'euclidean'</span>, random_state=<span class="num">42</span>)
+X_umap = reducer.fit_transform(X_pca)
+
+<span class="cm"># ── Step 3: Plot coloured by cluster labels ──</span>
+fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">8</span>))
+scatter = ax.scatter(X_umap[:, <span class="num">0</span>], X_umap[:, <span class="num">1</span>],
+                     c=cluster_labels, cmap=<span class="st">'tab10'</span>,
+                     s=<span class="num">5</span>, alpha=<span class="num">0.7</span>)
+plt.colorbar(scatter, ax=ax, label=<span class="st">'Cluster'</span>)
+ax.set_title(<span class="st">'UMAP projection coloured by K-Means cluster'</span>)
+
+<span class="cm"># ── t-SNE alternative ──</span>
+tsne = TSNE(n_components=<span class="num">2</span>, perplexity=<span class="num">30</span>,
+            learning_rate=<span class="st">'auto'</span>, init=<span class="st">'pca'</span>, random_state=<span class="num">42</span>)
+X_tsne = tsne.fit_transform(X_pca)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="unsup-code" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;customer_segmentation.py</div>
+      <pre><span class="cm"># Full customer segmentation pipeline</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> RobustScaler
+<span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans, DBSCAN
+<span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> silhouette_score
+<span class="kw">import</span> umap
+
+<span class="cm"># RFM features: Recency, Frequency, Monetary</span>
+rfm = df.groupby(<span class="st">'customer_id'</span>).agg(
+    Recency   = (<span class="st">'order_date'</span>, <span class="kw">lambda</span> x: (today - x.max()).days),
+    Frequency = (<span class="st">'order_id'</span>,   <span class="st">'count'</span>),
+    Monetary  = (<span class="st">'amount'</span>,     <span class="st">'sum'</span>)
+).reset_index()
+
+scaler = RobustScaler()  <span class="cm"># robust to outliers</span>
+X_scaled = scaler.fit_transform(rfm[[<span class="st">'Recency'</span>,<span class="st">'Frequency'</span>,<span class="st">'Monetary'</span>]])
+
+<span class="cm"># Find best k</span>
+best_k, best_sil = <span class="num">2</span>, -<span class="num">1</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">10</span>):
+    km = KMeans(n_clusters=k, n_init=<span class="num">10</span>, random_state=<span class="num">42</span>)
+    labels = km.fit_predict(X_scaled)
+    sil = silhouette_score(X_scaled, labels)
+    <span class="kw">if</span> sil > best_sil:
+        best_k, best_sil = k, sil
+
+km_final = KMeans(n_clusters=best_k, n_init=<span class="num">20</span>, random_state=<span class="num">42</span>)
+rfm[<span class="st">'segment'</span>] = km_final.fit_predict(X_scaled)
+
+<span class="fn">print</span>(rfm.groupby(<span class="st">'segment'</span>).mean().round(<span class="num">1</span>))</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="unsup-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">Why can't you use accuracy to evaluate clustering? <span class="qa-chevron">▼</span></div><div class="qa-a">Clustering is unsupervised — there are no ground truth labels to compare against in the general case. Evaluation uses internal metrics: silhouette score (cluster cohesion vs separation, range [-1,1]), Davies-Bouldin index (lower = better), Calinski-Harabasz index (higher = better). If you DO have labels (for validation only), use Adjusted Rand Index (ARI) or Normalised Mutual Information (NMI).</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">What are the two hyperparameters of DBSCAN and how do you choose them? <span class="qa-chevron">▼</span></div><div class="qa-a">ε (epsilon): neighbourhood radius. min_samples: minimum points within ε to form a core point. Choose ε using a k-distance graph: compute distance to kth nearest neighbour for all points, sort, plot. The "elbow" is a good ε. Set min_samples = 2 × n_features as a starting rule. Too small ε → everything is an outlier. Too large → everything is one cluster.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would you use UMAP over t-SNE? <span class="qa-chevron">▼</span></div><div class="qa-a">UMAP is faster (O(n log n) vs t-SNE's O(n²) with BH approximation), better preserves global structure, and produces embeddings that can be reused on new points with transform(). t-SNE is purely exploratory — you can't run transform() on new data. For downstream ML tasks (e.g. clustering after embedding), always use UMAP. For pure visualisation of a fixed dataset, both are fine.</div></div>
+  </div>
+
+  <button class="done-btn" id="done-unsupervised" onclick="markDone('unsupervised')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     W&B
+══════════════════════════════════════════ -->
+<div class="section" id="s-wandb">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 07 — MLOps</div>
+    <div class="section-title">Weights & Biases (W&amp;B)</div>
+    <div class="section-desc">W&amp;B is Git for ML experiments. Every run is versioned, every metric is logged, every artifact is tracked. Without it, you're flying blind — you can't reproduce yesterday's best model.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'wb','concepts')">Core concepts</button>
+    <button class="inner-tab" onclick="innerTab(this,'wb','sweeps')">Sweeps code</button>
+    <button class="inner-tab" onclick="innerTab(this,'wb','artifacts')">Artifacts</button>
+  </div>
+
+  <div id="wb-concepts" class="inner-panel active">
+    <div class="card">
+      <div class="card-title">W&amp;B object hierarchy</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Project</div><div class="step-desc">A collection of related runs (e.g. "titanic-classification"). All runs in a project are comparable in the dashboard.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Run</div><div class="step-desc">A single training job. Logs: config (hyperparams), metrics (loss/accuracy over time), system stats (GPU/CPU), artifacts.</div></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Sweep</div><div class="step-desc">Automated hyperparameter search over multiple runs. Supports grid, random, and Bayesian (recommended) strategies.</div></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Artifact</div><div class="step-desc">Versioned file storage: datasets, model weights, predictions. Enables full lineage tracking: which data trained which model.</div></div></div>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;wandb_basic.py</div>
+      <pre><span class="kw">import</span> wandb
+
+<span class="cm"># ── Log a training run ──</span>
+run = wandb.init(
+    project=<span class="st">'titanic-classification'</span>,
+    config={<span class="st">'model'</span>: <span class="st">'xgboost'</span>, <span class="st">'lr'</span>: <span class="num">0.1</span>, <span class="st">'n_estimators'</span>: <span class="num">300</span>}
+)
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="fn">range</span>(n_epochs):
+    wandb.log({
+        <span class="st">'train_auc'</span>: train_auc,
+        <span class="st">'val_auc'</span>:   val_auc,
+        <span class="st">'loss'</span>:      loss,
+        <span class="st">'epoch'</span>:     epoch
+    })
+
+<span class="cm"># ── Log confusion matrix as W&B table ──</span>
+wandb.log({<span class="st">'conf_mat'</span>: wandb.plot.confusion_matrix(
+    y_true=y_test.tolist(), preds=y_pred.tolist(),
+    class_names=[<span class="st">'died'</span>, <span class="st">'survived'</span>]
+)})
+
+<span class="cm"># ── Save model artifact ──</span>
+artifact = wandb.Artifact(<span class="st">'titanic-model'</span>, type=<span class="st">'model'</span>)
+artifact.add_file(<span class="st">'model.pkl'</span>)
+run.log_artifact(artifact)
+run.finish()</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="wb-sweeps" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;wandb_sweep.py</div>
+      <pre><span class="kw">import</span> wandb
+
+sweep_config = {
+    <span class="st">'method'</span>: <span class="st">'bayes'</span>,           <span class="cm"># grid | random | bayes</span>
+    <span class="st">'metric'</span>: {<span class="st">'name'</span>: <span class="st">'val_auc'</span>, <span class="st">'goal'</span>: <span class="st">'maximize'</span>},
+    <span class="st">'parameters'</span>: {
+        <span class="st">'learning_rate'</span>: {
+            <span class="st">'distribution'</span>: <span class="st">'log_uniform_values'</span>,
+            <span class="st">'min'</span>: <span class="num">0.005</span>, <span class="st">'max'</span>: <span class="num">0.3</span>
+        },
+        <span class="st">'n_estimators'</span>: {<span class="st">'values'</span>: [<span class="num">100</span>, <span class="num">200</span>, <span class="num">400</span>, <span class="num">600</span>]},
+        <span class="st">'max_depth'</span>:     {<span class="st">'distribution'</span>: <span class="st">'int_uniform'</span>, <span class="st">'min'</span>: <span class="num">3</span>, <span class="st">'max'</span>: <span class="num">10</span>},
+        <span class="st">'subsample'</span>:     {<span class="st">'distribution'</span>: <span class="st">'uniform'</span>, <span class="st">'min'</span>: <span class="num">0.5</span>, <span class="st">'max'</span>: <span class="num">1.0</span>},
+    }
+}
+
+<span class="kw">def</span> <span class="fn">train_fn</span>():
+    <span class="kw">with</span> wandb.init() <span class="kw">as</span> run:
+        cfg = run.config
+        model = xgb.XGBClassifier(
+            learning_rate=cfg.learning_rate,
+            n_estimators=cfg.n_estimators,
+            max_depth=cfg.max_depth,
+            subsample=cfg.subsample,
+        )
+        model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=<span class="num">False</span>)
+        val_auc = roc_auc_score(y_val, model.predict_proba(X_val)[:, <span class="num">1</span>])
+        wandb.log({<span class="st">'val_auc'</span>: val_auc})
+
+sweep_id = wandb.sweep(sweep_config, project=<span class="st">'titanic-classification'</span>)
+wandb.agent(sweep_id, function=train_fn, count=<span class="num">30</span>)
+<span class="cm"># → Dashboard shows 30-run comparison + parallel coordinates plot</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="wb-artifacts" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;wandb_artifacts.py</div>
+      <pre><span class="cm"># ── Log dataset artifact ──</span>
+<span class="kw">with</span> wandb.init(project=<span class="st">'titanic'</span>, job_type=<span class="st">'data-prep'</span>) <span class="kw">as</span> run:
+    artifact = wandb.Artifact(
+        name=<span class="st">'titanic-clean'</span>, type=<span class="st">'dataset'</span>,
+        description=<span class="st">'Cleaned Titanic CSV with feature engineering'</span>,
+        metadata={<span class="st">'rows'</span>: <span class="num">891</span>, <span class="st">'features'</span>: <span class="num">17</span>}
+    )
+    artifact.add_file(<span class="st">'titanic_clean.csv'</span>)
+    run.log_artifact(artifact)
+
+<span class="cm"># ── Use artifact in training run ──</span>
+<span class="kw">with</span> wandb.init(project=<span class="st">'titanic'</span>, job_type=<span class="st">'train'</span>) <span class="kw">as</span> run:
+    art = run.use_artifact(<span class="st">'titanic-clean:latest'</span>)
+    path = art.download()          <span class="cm"># downloads to ./artifacts/</span>
+    df = pd.read_csv(f<span class="st">'{path}/titanic_clean.csv'</span>)
+    <span class="cm"># ... train model ...</span>
+    model_art = wandb.Artifact(<span class="st">'best-model'</span>, type=<span class="st">'model'</span>)
+    model_art.add_file(<span class="st">'model.pkl'</span>)
+    run.log_artifact(model_art)
+<span class="cm"># W&B now tracks: dataset v1 → training run → model v1</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <button class="done-btn" id="done-wandb" onclick="markDone('wandb')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MLFLOW
+══════════════════════════════════════════ -->
+<div class="section" id="s-mlflow">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 08 — MLOps</div>
+    <div class="section-title">MLflow + ONNX + FastAPI</div>
+    <div class="section-desc">MLflow is the open-source alternative to W&amp;B. Model Registry adds a staging → production promotion workflow. ONNX gives framework-agnostic inference. FastAPI serves it.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'mlf','tracking')">Tracking</button>
+    <button class="inner-tab" onclick="innerTab(this,'mlf','registry')">Model Registry</button>
+    <button class="inner-tab" onclick="innerTab(this,'mlf','onnx')">ONNX + FastAPI</button>
+  </div>
+
+  <div id="mlf-tracking" class="inner-panel active">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;mlflow_tracking.py</div>
+      <pre><span class="kw">import</span> mlflow
+<span class="kw">import</span> mlflow.sklearn
+mlflow.set_tracking_uri(<span class="st">'sqlite:///mlflow.db'</span>)
+mlflow.set_experiment(<span class="st">'titanic-classification'</span>)
+
+<span class="kw">with</span> mlflow.start_run(run_name=<span class="st">'xgb-baseline'</span>) <span class="kw">as</span> run:
+    <span class="cm"># ── Log hyperparameters ──</span>
+    mlflow.log_params({
+        <span class="st">'n_estimators'</span>: <span class="num">300</span>, <span class="st">'max_depth'</span>: <span class="num">6</span>,
+        <span class="st">'learning_rate'</span>: <span class="num">0.1</span>
+    })
+
+    model.fit(X_train, y_train)
+
+    <span class="cm"># ── Log metrics ──</span>
+    mlflow.log_metrics({
+        <span class="st">'train_auc'</span>: train_auc,
+        <span class="st">'val_auc'</span>:   val_auc,
+        <span class="st">'val_f1'</span>:    f1,
+    })
+
+    <span class="cm"># ── Log model + signature ──</span>
+    signature = mlflow.models.infer_signature(X_train, model.predict(X_train))
+    mlflow.sklearn.log_model(model, <span class="st">'model'</span>, signature=signature,
+        registered_model_name=<span class="st">'TitanicClassifier'</span>)
+
+    mlflow.log_artifact(<span class="st">'confusion_matrix.png'</span>)
+
+<span class="cm"># Launch UI: mlflow ui --backend-store-uri sqlite:///mlflow.db</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="mlf-registry" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;model_registry.py</div>
+      <pre><span class="kw">from</span> mlflow.tracking <span class="kw">import</span> MlflowClient
+client = MlflowClient()
+
+<span class="cm"># ── Transition version 3 to Staging ──</span>
+client.transition_model_version_stage(
+    name=<span class="st">'TitanicClassifier'</span>, version=<span class="st">'3'</span>, stage=<span class="st">'Staging'</span>
+)
+
+<span class="cm"># ── Run validation tests, then promote to Production ──</span>
+staging_model = mlflow.sklearn.load_model(
+    <span class="st">'models:/TitanicClassifier/Staging'</span>)
+val_auc = roc_auc_score(y_val, staging_model.predict_proba(X_val)[:,<span class="num">1</span>])
+
+<span class="kw">if</span> val_auc > <span class="num">0.85</span>:
+    client.transition_model_version_stage(
+        name=<span class="st">'TitanicClassifier'</span>, version=<span class="st">'3'</span>, stage=<span class="st">'Production'</span>
+    )
+    <span class="fn">print</span>(<span class="st">'Model promoted to Production!'</span>)
+
+<span class="cm"># ── Load production model anywhere ──</span>
+prod_model = mlflow.sklearn.load_model(<span class="st">'models:/TitanicClassifier/Production'</span>)</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="mlf-onnx" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;onnx_fastapi.py</div>
+      <pre><span class="cm"># ── Export sklearn Pipeline to ONNX ──</span>
+<span class="kw">from</span> skl2onnx <span class="kw">import</span> convert_sklearn
+<span class="kw">from</span> skl2onnx.common.data_types <span class="kw">import</span> FloatTensorType
+<span class="kw">import</span> onnxruntime <span class="kw">as</span> ort
+
+initial_type = [(<span class="st">'float_input'</span>, FloatTensorType([<span class="dc">None</span>, X.shape[<span class="num">1</span>]]))]
+onnx_model = convert_sklearn(pipeline, initial_types=initial_type)
+<span class="kw">with</span> <span class="fn">open</span>(<span class="st">'model.onnx'</span>, <span class="st">'wb'</span>) <span class="kw">as</span> f:
+    f.write(onnx_model.SerializeToString())
+
+<span class="cm"># ── FastAPI serving ──</span>
+<span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+app = FastAPI(title=<span class="st">'Titanic Classifier'</span>)
+session = ort.InferenceSession(<span class="st">'model.onnx'</span>)
+
+<span class="kw">class</span> <span class="cl">Passenger</span>(BaseModel):
+    Pclass: <span class="fn">int</span>; Sex: <span class="fn">str</span>; Age: <span class="fn">float</span>
+    SibSp: <span class="fn">int</span>; Parch: <span class="fn">int</span>; Fare: <span class="fn">float</span>
+    Embarked: <span class="fn">str</span>
+
+@app.post(<span class="st">'/predict'</span>)
+<span class="kw">async def</span> <span class="fn">predict</span>(p: Passenger):
+    X = np.array([[p.Pclass, p.Age, p.SibSp, p.Parch, p.Fare]], dtype=np.float32)
+    pred = session.run(<span class="dc">None</span>, {<span class="st">'float_input'</span>: X})[<span class="num">0</span>]
+    <span class="kw">return</span> {<span class="st">'survived'</span>: <span class="fn">int</span>(pred[<span class="num">0</span>]), <span class="st">'probability'</span>: <span class="fn">float</span>(pred[<span class="num">0</span>])}
+
+<span class="cm"># uvicorn onnx_fastapi:app --reload</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <button class="done-btn" id="done-mlflow" onclick="markDone('mlflow')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INTERPRETABILITY
+══════════════════════════════════════════ -->
+<div class="section" id="s-interp">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 09 — Production</div>
+    <div class="section-title">Model Interpretability — SHAP</div>
+    <div class="section-desc">SHAP (SHapley Additive exPlanations) gives each feature a contribution score for each prediction, grounded in game theory. It's the only framework that satisfies all three desirable interpretability axioms.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">SHAP value intuition</div>
+    <div class="card-sub">Imagine each feature as a "player" in a cooperative game. The SHAP value for feature i = the average marginal contribution of feature i across all possible orderings of features joining the "team". A positive SHAP value means "this feature pushed the prediction higher than baseline".</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'shp','global')">Global explanations</button>
+    <button class="inner-tab" onclick="innerTab(this,'shp','local')">Local explanations</button>
+    <button class="inner-tab" onclick="innerTab(this,'shp','interview')">Interview Q&amp;A</button>
+  </div>
+
+  <div id="shp-global" class="inner-panel active">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;shap_global.py</div>
+      <pre><span class="kw">import</span> shap
+
+<span class="cm"># TreeExplainer is ~1000× faster than KernelExplainer for tree models</span>
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)  <span class="cm"># shape (n, features)</span>
+
+<span class="cm"># ── Global: beeswarm plot (summary plot) ──</span>
+<span class="cm"># x-axis: SHAP value  colour: feature value (red=high, blue=low)</span>
+<span class="cm"># Each dot = one sample. Reveals direction AND magnitude</span>
+shap.summary_plot(shap_values, X_test,
+                  feature_names=feature_names, plot_type=<span class="st">'dot'</span>)
+
+<span class="cm"># ── Mean |SHAP| bar chart (aggregate importance) ──</span>
+shap.summary_plot(shap_values, X_test,
+                  feature_names=feature_names, plot_type=<span class="st">'bar'</span>)
+
+<span class="cm"># ── Dependence plot: how Fare affects predictions ──</span>
+shap.dependence_plot(<span class="st">'Fare'</span>, shap_values, X_test,
+    feature_names=feature_names,
+    interaction_index=<span class="st">'Pclass'</span>)  <span class="cm"># colour by Pclass interaction</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="shp-local" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;shap_local.py</div>
+      <pre><span class="cm"># ── Local: waterfall plot for one prediction ──</span>
+i = <span class="num">42</span>  <span class="cm"># passenger index</span>
+shap.waterfall_plot(shap.Explanation(
+    values=shap_values[i],
+    base_values=explainer.expected_value,
+    data=X_test.iloc[i],
+    feature_names=feature_names
+))
+<span class="cm"># Shows: baseline + each feature's push → final prediction</span>
+
+<span class="cm"># ── Force plot (alternative local view) ──</span>
+shap.force_plot(
+    base_value=explainer.expected_value,
+    shap_values=shap_values[i],
+    features=X_test.iloc[i],
+    feature_names=feature_names,
+    matplotlib=<span class="num">True</span>
+)
+
+<span class="cm"># ── LIME for model-agnostic local explanations ──</span>
+<span class="kw">from</span> lime.lime_tabular <span class="kw">import</span> LimeTabularExplainer
+lime_exp = LimeTabularExplainer(
+    X_train.values, feature_names=feature_names,
+    class_names=[<span class="st">'died'</span>,<span class="st">'survived'</span>], mode=<span class="st">'classification'</span>
+)
+exp = lime_exp.explain_instance(X_test.iloc[i].values,
+    model.predict_proba, num_features=<span class="num">10</span>)
+exp.show_in_notebook()</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+    <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>SHAP vs LIME:</strong> SHAP has theoretical guarantees (efficiency, symmetry, dummy axioms). LIME is faster and model-agnostic but approximates locally — consistency not guaranteed. Use SHAP as your primary tool; use LIME to double-check surprising SHAP values.</div></div>
+  </div>
+
+  <div id="shp-interview" class="inner-panel">
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">What are SHAP's three desirable axioms? <span class="qa-chevron">▼</span></div><div class="qa-a">(1) <strong>Efficiency</strong>: SHAP values sum to the prediction minus the baseline. (2) <strong>Symmetry</strong>: if two features contribute equally, they get equal SHAP values. (3) <strong>Dummy/Null</strong>: a feature that never affects predictions gets SHAP = 0. Together these ensure SHAP values are the unique fair attribution. No other explanation method satisfies all three.</div></div>
+    <div class="qa" onclick="toggleQA(this)"><div class="qa-q">When would global feature importance mislead you? <span class="qa-chevron">▼</span></div><div class="qa-a">When interactions are strong. Global importance shows that "Fare" is important on average — but maybe it's only important for 3rd-class passengers, and its effect is negligible or reversed for 1st class. SHAP dependence plots reveal these interactions. Always look at both global and local explanations, especially when the business question is "why did THIS prediction go wrong?"</div></div>
+  </div>
+
+  <button class="done-btn" id="done-interp" onclick="markDone('interp')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODEL COMPRESSION
+══════════════════════════════════════════ -->
+<div class="section" id="s-compress">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 10 — Production</div>
+    <div class="section-title">Model Compression</div>
+    <div class="section-desc">A model that can't serve 1000 RPS at 50ms P99 latency can't go to production. Quantisation, pruning, and knowledge distillation are the tools that get it there.</div>
+  </div>
+
+  <table class="cmp">
+    <tr><th>Technique</th><th>Mechanism</th><th>Speed gain</th><th>Accuracy loss</th><th>Effort</th></tr>
+    <tr><td>INT8 quantisation</td><td>32-bit floats → 8-bit ints</td><td class="good">2–4×</td><td class="good">~1–2%</td><td class="good">Low</td></tr>
+    <tr><td>Weight pruning</td><td>Zero out small weights</td><td class="ok">1.5–3×</td><td class="ok">~2–5%</td><td class="ok">Medium</td></tr>
+    <tr><td>Knowledge distillation</td><td>Train small "student" on teacher's soft outputs</td><td class="good">5–10×</td><td class="ok">~3–5%</td><td class="bad">High</td></tr>
+  </table>
+
+  <div class="code-wrap">
+    <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;onnx_quantise.py</div>
+    <pre><span class="kw">from</span> onnxruntime.quantization <span class="kw">import</span> quantize_dynamic, QuantType
+<span class="kw">import</span> onnxruntime <span class="kw">as</span> ort
+<span class="kw">import</span> time, numpy <span class="kw">as</span> np
+
+<span class="cm"># ── Quantise to INT8 ──</span>
+quantize_dynamic(
+    model_input=<span class="st">'model.onnx'</span>,
+    model_output=<span class="st">'model_int8.onnx'</span>,
+    weight_type=QuantType.QInt8
+)
+
+<span class="cm"># ── Benchmark: latency comparison ──</span>
+sess_fp32 = ort.InferenceSession(<span class="st">'model.onnx'</span>)
+sess_int8 = ort.InferenceSession(<span class="st">'model_int8.onnx'</span>)
+
+X_bench = np.random.randn(<span class="num">1000</span>, n_features).astype(np.float32)
+
+<span class="kw">def</span> <span class="fn">bench</span>(sess, n=<span class="num">1000</span>):
+    start = time.perf_counter()
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        sess.run(<span class="dc">None</span>, {<span class="st">'float_input'</span>: X_bench[[i % <span class="num">100</span>]]})
+    <span class="kw">return</span> (time.perf_counter() - start) / n * <span class="num">1000</span>  <span class="cm"># ms</span>
+
+fp32_ms = <span class="fn">bench</span>(sess_fp32)
+int8_ms = <span class="fn">bench</span>(sess_int8)
+<span class="fn">print</span>(f<span class="st">'FP32: {fp32_ms:.2f}ms/req  |  INT8: {int8_ms:.2f}ms/req'</span>)
+<span class="fn">print</span>(f<span class="st">'Speedup: {fp32_ms/int8_ms:.1f}×'</span>)</pre>
+    <button class="copy-btn" onclick="copyCode(this)">copy</button>
+  </div>
+
+  <div class="insight"><div class="insight-icon">💡</div><div class="insight-body"><strong>Rule of thumb:</strong> Always try dynamic INT8 quantisation first — it's free (no calibration data needed), gives 1.5–3× speedup on CPU, and accuracy loss on tabular data is usually negligible. Static quantisation (requires calibration set) gives better results but more work.</div></div>
+
+  <button class="done-btn" id="done-compress" onclick="markDone('compress')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DOCKER
+══════════════════════════════════════════ -->
+<div class="section" id="s-docker">
+  <div class="section-header">
+    <div class="section-eyebrow">Chapter 11 — Production</div>
+    <div class="section-title">Docker for ML</div>
+    <div class="section-desc">Docker containers make your model reproducible everywhere. The multi-stage build pattern cuts image size by 60–80%, critical for deployment cost and cold-start time.</div>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="innerTab(this,'dkr','dockerfile')">Dockerfile</button>
+    <button class="inner-tab" onclick="innerTab(this,'dkr','loadtest')">Load testing</button>
+  </div>
+
+  <div id="dkr-dockerfile" class="inner-panel active">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;Dockerfile</div>
+      <pre><span class="cm"># ── Stage 1: builder — install all deps ──</span>
+<span class="kw">FROM</span> python:<span class="num">3.11</span>-slim <span class="kw">AS</span> builder
+<span class="kw">WORKDIR</span> /build
+<span class="kw">COPY</span> requirements.txt .
+<span class="kw">RUN</span> pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+<span class="cm"># ── Stage 2: runtime — copy only what's needed ──</span>
+<span class="kw">FROM</span> python:<span class="num">3.11</span>-slim
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> --from=builder /install /usr/local
+<span class="kw">COPY</span> model_int8.onnx .
+<span class="kw">COPY</span> app.py .
+
+<span class="cm"># ── Non-root user (security) ──</span>
+<span class="kw">RUN</span> useradd -m appuser
+<span class="kw">USER</span> appuser
+
+<span class="kw">EXPOSE</span> <span class="num">8000</span>
+<span class="kw">HEALTHCHECK</span> <span class="kw">CMD</span> curl -f http://localhost:<span class="num">8000</span>/health || exit <span class="num">1</span>
+<span class="kw">CMD</span> ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;docker_commands.sh</div>
+      <pre><span class="cm"># Build and run</span>
+docker build -t titanic-api:latest .
+docker run -p <span class="num">8000</span>:<span class="num">8000</span> --memory=<span class="num">512</span>m --cpus=<span class="num">2</span> titanic-api:latest
+
+<span class="cm"># Push to HuggingFace Spaces (free hosting)</span>
+<span class="cm"># Create a Dockerfile Space on HF, push via git</span>
+git clone https://huggingface.co/spaces/yourname/titanic-api
+cp Dockerfile model_int8.onnx app.py titanic-api/
+<span class="kw">cd</span> titanic-api && git add . && git commit -m <span class="st">"deploy"</span> && git push</pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <div id="dkr-loadtest" class="inner-panel">
+    <div class="code-wrap">
+      <div class="code-label"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span>&nbsp;locustfile.py</div>
+      <pre><span class="cm"># pip install locust  →  locust -f locustfile.py --headless -u 100 -r 10</span>
+<span class="kw">from</span> locust <span class="kw">import</span> HttpUser, task, between
+<span class="kw">import</span> random
+
+<span class="kw">class</span> <span class="cl">ModelUser</span>(HttpUser):
+    wait_time = between(<span class="num">0.01</span>, <span class="num">0.1</span>)  <span class="cm"># 10–100ms between requests</span>
+
+    @task
+    <span class="kw">def</span> <span class="fn">predict</span>(self):
+        payload = {
+            <span class="st">"Pclass"</span>:   random.choice([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>]),
+            <span class="st">"Sex"</span>:      random.choice([<span class="st">"male"</span>,<span class="st">"female"</span>]),
+            <span class="st">"Age"</span>:      round(random.uniform(<span class="num">1</span>,<span class="num">80</span>), <span class="num">1</span>),
+            <span class="st">"SibSp"</span>:    random.randint(<span class="num">0</span>,<span class="num">4</span>),
+            <span class="st">"Parch"</span>:    random.randint(<span class="num">0</span>,<span class="num">3</span>),
+            <span class="st">"Fare"</span>:     round(random.uniform(<span class="num">5</span>,<span class="num">200</span>), <span class="num">2</span>),
+            <span class="st">"Embarked"</span>: random.choice([<span class="st">"S"</span>,<span class="st">"C"</span>,<span class="st">"Q"</span>])
+        }
+        self.client.post(<span class="st">"/predict"</span>, json=payload)
+
+<span class="cm"># Target: 100 concurrent users, P99 latency < 50ms, 0% error rate</span></pre>
+      <button class="copy-btn" onclick="copyCode(this)">copy</button>
+    </div>
+  </div>
+
+  <button class="done-btn" id="done-docker" onclick="markDone('docker')">☐ &nbsp;Mark complete</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CAPSTONE
+══════════════════════════════════════════ -->
+<div class="section" id="s-capstone">
+  <div class="section-header">
+    <div class="section-eyebrow">🔑 Milestone Project</div>
+    <div class="section-title">ML Capstone — Raw Data → Deployed API</div>
+    <div class="section-desc">This is the project that ties everything together. Pick a Kaggle dataset, run the full pipeline, aim for top-20%, document it, and deploy it. This becomes your portfolio centrepiece.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">End-to-end checklist</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Data → EDA</div><div class="step-desc">Raw CSV → missing audit → 10-chart EDA report → clean CSV. Export as PDF. (Chapter 01 + 10-step EDA workflow)</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">sklearn Pipeline</div><div class="step-desc">ColumnTransformer + StandardScaler + OneHotEncoder + imputers. All inside Pipeline. 5-fold stratified CV baseline.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Model selection</div><div class="step-desc">Benchmark Logistic Regression, Random Forest, XGBoost, LightGBM. Log all runs to MLflow.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Optuna + W&amp;B sweep</div><div class="step-desc">50-trial Bayesian sweep on best model. Log to W&B. Export sweep visualisation.</div></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">SHAP report</div><div class="step-desc">Global beeswarm + dependence plot + 3 local waterfall explanations. Export as PDF.</div></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">ONNX + quantise</div><div class="step-desc">Export best Pipeline to ONNX. Quantise to INT8. Benchmark FP32 vs INT8 latency.</div></div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body"><div class="step-title">FastAPI + Docker</div><div class="step-desc">Multi-stage Dockerfile. Health endpoint. Load test 100 concurrent users. P99 &lt; 100ms target.</div></div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body"><div class="step-title">Deploy + document</div><div class="step-desc">Push to HuggingFace Spaces or Railway. Write model card. Add to portfolio. Tag LinkedIn.</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recommended Kaggle datasets by difficulty</div>
+    <table class="cmp">
+      <tr><th>Dataset</th><th>Task</th><th>Size</th><th>Why good</th></tr>
+      <tr><td>Titanic</td><td>Binary classification</td><td>891 rows</td><td>Well-documented, easy baseline</td></tr>
+      <tr><td>House Prices</td><td>Regression</td><td>1.4k rows</td><td>Feature engineering-heavy</td></tr>
+      <tr><td>Credit Card Fraud</td><td>Imbalanced classification</td><td>285k rows</td><td>Real imbalance (0.17%)</td></tr>
+      <tr><td>NYC Taxi Tips</td><td>Regression + feature eng</td><td>1M+ rows</td><td>Time features, geo, large scale</td></tr>
+      <tr><td>Instacart Orders</td><td>Multi-label + ranking</td><td>3M+ rows</td><td>Real industry problem</td></tr>
+    </table>
+  </div>
+
+  <div class="insight"><div class="insight-icon">🔑</div><div class="insight-body"><strong>Portfolio tip:</strong> A deployed, documented, end-to-end ML project beats 10 notebooks. A recruiter should be able to hit your API endpoint, read your model card, and see your W&B dashboard in under 2 minutes. That's what top-20% looks like on paper.</div></div>
+
+  <button class="done-btn" id="done-capstone" onclick="markDone('capstone')">☐ &nbsp;Mark complete</button>
+</div>
+
+</main>
+</div>
+
+<script>
+const ALL_SECTIONS = ['viz','mlworkflow','regression','classification','ensemble','unsupervised','wandb','mlflow','interp','compress','docker','capstone'];
+const done = {};
+
+function show(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  document.getElementById('main-content').scrollTop = 0;
+}
+
+function innerTab(btn, prefix, panel) {
+  const wrap = btn.closest('.section') || btn.closest('.inner-panel')?.closest('.section');
+  btn.parentElement.querySelectorAll('.inner-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const panels = document.querySelectorAll(`[id^="${prefix}-"]`);
+  panels.forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(`${prefix}-${panel}`);
+  if (target) target.classList.add('active');
+}
+
+function toggleQA(el) { el.classList.toggle('open'); }
+
+function copyCode(btn) {
+  const code = btn.closest('.code-wrap').querySelector('pre').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'copied!';
+    setTimeout(() => btn.textContent = 'copy', 1500);
+  });
+}
+
+function markDone(name) {
+  const btn = document.getElementById('done-' + name);
+  const navItem = document.getElementById('nav-' + name);
+  if (done[name]) {
+    done[name] = false;
+    btn.textContent = '☐  Mark complete';
+    btn.classList.remove('marked');
+    navItem.classList.remove('done');
+  } else {
+    done[name] = true;
+    btn.textContent = '✓  Complete';
+    btn.classList.add('marked');
+    navItem.classList.add('done');
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.values(done).filter(Boolean).length;
+  const total = ALL_SECTIONS.length;
+  document.querySelector('.progress-label').textContent = `${count} / ${total} done`;
+  document.getElementById('progress-fill').style.width = `${count/total*100}%`;
+}
+</script>
+</body>
+</html>
